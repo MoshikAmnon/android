@@ -30,8 +30,10 @@
 <p id="m">מכין הורדה…</p>
 <script>
   if (/Android/i.test(navigator.userAgent)) {
-    document.getElementById('m').textContent = 'ההורדה מתחילה. פתח את הקובץ ואשר התקנה.';
-    setTimeout(function () { location.href = '/checkup.apk'; }, 400);
+    document.getElementById('m').textContent = 'ההורדה מתחילה...';
+    setTimeout(function () {
+      window.location.href = '/checkup.apk';
+    }, 400);
   } else {
     document.getElementById('m').textContent = 'פתח מהטלפון — אנדרואיד בלבד.';
   }
