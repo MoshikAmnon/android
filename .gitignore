@@ -1,0 +1,8 @@
+EyeApp/.gradle/
+EyeApp/build/
+EyeApp/app/build/
+EyeApp/local.properties
+.idea/
+*.iml
+node_modules/
+.wrangler/
