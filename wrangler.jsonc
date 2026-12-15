@@ -1,5 +1,6 @@
 {
   "name": "android",
-  "compatibility_date": "2024-01-01",
-  "pages_build_output_dir": "eye-server"
+  "main": "server.js",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"]
 }
