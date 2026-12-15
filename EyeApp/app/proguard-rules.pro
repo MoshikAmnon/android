@@ -1,0 +1,3 @@
+-keep class com.sys.checkup.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

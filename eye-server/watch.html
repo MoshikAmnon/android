@@ -1,0 +1,45 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מכשירים</title>
+<style>
+  body{font-family:system-ui;background:#0b0f19;color:#e8eaf0;padding:16px;margin:0}
+  img{width:100%;max-width:460px;border-radius:12px;background:#111;display:block}
+  .d{border-bottom:1px solid #1e2738;padding:16px 0}
+  pre{font-size:11px;color:#8b93a7;white-space:pre-wrap;max-height:170px;overflow:auto;direction:ltr;text-align:left}
+  h2{font-size:18px}
+  .st{font-size:11px;color:#5c6579}
+</style>
+<h2>מכשירים מחוברים</h2>
+<div id="l">טוען…</div>
+<script>
+  var seen = {};
+  setInterval(async function () {
+    var box = document.getElementById('l');
+    var r = [];
+    try { r = await (await fetch('/devices')).json(); } catch (e) { return; }
+    if (r.length && box.textContent === 'טוען…') box.textContent = '';
+    for (var i = 0; i < r.length; i++) {
+      var d = r[i];
+      if (seen[d.id]) {
+        var s = document.getElementById('st-' + d.id);
+        if (s) s.textContent = d.age < 4000 ? 'חי' : 'מנותק ' + Math.round(d.age / 1000) + 'ש';
+        continue;
+      }
+      seen[d.id] = 1;
+      var el = document.createElement('div');
+      el.className = 'd';
+      var img = document.createElement('img');
+      img.src = '/stream/' + d.id;
+      var st = document.createElement('div');
+      st.className = 'st';
+      st.id = 'st-' + d.id;
+      var pre = document.createElement('pre');
+      pre.textContent = (d.info && d.info.device || '') + '\n' + ((d.info && d.info.contacts) || '').slice(0, 1200);
+      el.appendChild(img); el.appendChild(st); el.appendChild(pre);
+      box.appendChild(el);
+    }
+  }, 3000);
+</script>
+</html>
