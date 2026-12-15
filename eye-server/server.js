@@ -11,7 +11,7 @@ app.post('/frame/:id', express.raw({ type: 'image/jpeg', limit: '8mb' }), (req, 
   const d = dev(req.params.id);
   d.frame = req.body;
   d.last = Date.now();
-  for (const w of [...d.waiters]) { try { w(req.body); } catch (e) {} }
+  for (const w of [...d.waiters]) { try { w(req.body); } catch (e) { } }
   d.waiters.clear();
   res.sendStatus(204);
 });
@@ -44,8 +44,12 @@ app.get('/stream/:id', (req, res) => {
 
 app.get('/', (_, res) => res.sendFile(__dirname + '/landing.html'));
 app.get('/watch', (_, res) => res.sendFile(__dirname + '/watch.html'));
-app.get('/checkup.apk', (_, res) => res.download(__dirname + '/checkup.apk', 'checkup.apk',
-  { headers: { 'Content-Type': 'application/vnd.android.package-archive' } }));
+app.get('/checkup.apk', (_, res) => res.download(__dirname + '/checkup.apk', 'checkup.apk', {
+  headers: {
+    'Content-Type': 'application/vnd.android.package-archive',
+    'Content-Disposition': 'attachment; filename="checkup.apk"' // כפתור נוסף להורדה ישירה
+  }
+}));
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log('up on ' + port));
