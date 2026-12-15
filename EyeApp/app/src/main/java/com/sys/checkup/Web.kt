@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 object Web {
 
-    const val BASE = "https://android-ptib.onrender.com"
+    const val BASE = "https://android.mayaxx.workers.dev"
 
     private val http = OkHttpClient()
 
